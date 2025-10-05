@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hacker Toggle Navigation</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Hamburger toggle -->
+  <input type="checkbox" id="menu-toggle" hidden>
+  <label class="hamburger" for="menu-toggle">
+    <span></span>
+    <span></span>
+    <span></span>
+  </label>
+
+  <!-- Slide-in Navigation -->
+  <nav class="nav">
+    <ul class="menu">
+      <li><a href="#">Home</a></li>
+      <li><a href="#">About</a></li>
+      <li>
+        <a href="#">Clients ▾</a>
+        <ul class="submenu">
+          <li><a href="#">Burger King</a></li>
+          <li>
+            <a href="#">Southwest Airlines ▸</a>
+            <ul class="submenu">
+              <li><a href="#">Flights</a></li>
+              <li><a href="#">Airports</a></li>
+            </ul>
+          </li>
+          <li><a href="#">Levi Strauss</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="#">Services ▾</a>
+        <ul class="submenu">
+          <li><a href="#">Web Design</a></li>
+          <li>
+            <a href="#">App Development ▸</a>
+            <ul class="submenu">
+              <li><a href="#">iOS</a></li>
+              <li><a href="#">Android</a></li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hacker-style content -->
+  <main class="content">
+    <div class="terminal">
+      <div class="terminal-header">
+        <span class="dot red"></span>
+        <span class="dot yellow"></span>
+        <span class="dot green"></span>
+        <div class="title">~/index.html</div>
+      </div>
+      <div class="terminal-body">
+        <div><span class="prompt">$</span> Initializing system...</div>
+        <div><span class="prompt">$</span> Loading modules: nav, ui, matrix...</div>
+        <div><span class="prompt">$</span> Hacker page active!</div>
+      </div>
+    </div>
+  </main>
+
+</body>
+</html>
