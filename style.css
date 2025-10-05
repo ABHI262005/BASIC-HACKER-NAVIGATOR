@@ -1,0 +1,142 @@
+/* Basic hacker style with toggle menu */
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: monospace;
+    background-color: #000;
+    color: #33ff77;
+    overflow-x: hidden;
+  }
+  
+  h1, p { margin: 0; }
+  
+  .hamburger {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    width: 36px;
+    height: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: pointer;
+    z-index: 1000;
+  }
+  
+  .hamburger span {
+    display: block;
+    height: 4px;
+    background: #33ff77;
+    border-radius: 2px;
+  }
+  
+  #menu-toggle:checked + .hamburger span:nth-child(1) {
+    transform: rotate(45deg) translate(6px,6px);
+  }
+  #menu-toggle:checked + .hamburger span:nth-child(2) {
+    opacity: 0;
+  }
+  #menu-toggle:checked + .hamburger span:nth-child(3) {
+    transform: rotate(-45deg) translate(6px,-6px);
+  }
+  
+  /* Slide-in nav */
+  .nav {
+    position: fixed;
+    top: 0;
+    right: -250px;
+    width: 250px;
+    height: 100vh;
+    background-color: #011;
+    padding: 4rem 1rem;
+    transition: right 0.3s ease;
+  }
+  
+  #menu-toggle:checked ~ .nav {
+    right: 0;
+  }
+  
+  .menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  
+  .menu li {
+    margin: 1.5rem 0;
+  }
+  
+  .menu a {
+    color: #33ff77;
+    text-decoration: none;
+    font-weight: bold;
+  }
+  
+  .menu li:hover > a {
+    color: #fff;
+  }
+  
+  /* Submenu */
+  .submenu {
+    display: none;
+    list-style: none;
+    margin-top: 0.5rem;
+    padding-left: 1rem;
+  }
+  .menu li:hover > .submenu {
+    display: block;
+  }
+  .submenu a {
+    color: #55ff99;
+  }
+  .submenu a:hover {
+    color: #fff;
+  }
+  
+  /* Terminal */
+  .content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+  
+  .terminal {
+    background-color: #011;
+    border: 1px solid #33ff77;
+    border-radius: 5px;
+    width: 80%;
+    max-width: 600px;
+    padding: 1rem;
+  }
+  
+  .terminal-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+  
+  .terminal-header .dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  
+  .dot.red { background: #ff5f56; }
+  .dot.yellow { background: #ffbd2e; }
+  .dot.green { background: #00ca56; }
+  
+  .terminal-header .title {
+    color: #33ff77;
+    margin-left: auto;
+    font-size: 0.9rem;
+  }
+  
+  .terminal-body .prompt {
+    margin-right: 0.5rem;
+    color: #55ff99;
+  }
+  
